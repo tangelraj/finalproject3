@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter App</title>
+  <style>
+    /* ===== Base Styles ===== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      margin: 0;
+    }
+
+    .counter-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 300px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    #count {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #007bff;
+      margin: 20px 0;
+    }
+
+    .btn-group button {
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn-group button:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-add {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .btn-sub {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .btn-reset {
+      background-color: #ffc107;
+      color: #000;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .low {
+      color: #dc3545;
+    }
+
+    .high {
+      color: #28a745;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="counter-container">
+    <h1>Counter App</h1>
+    <div id="count">0</div>
+
+    <div class="btn-group">
+      <button class="btn-sub" onclick="decrement()">−</button>
+      <button class="btn-reset" onclick="resetCount()">Reset</button>
+      <button class="btn-add" onclick="increment()">+</button>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+    let count = 0;
+
+    function updateDisplay() {
+      const countDisplay = document.getElementById("count");
+      const message = document.getElementById("message");
+
+      countDisplay.textContent = count;
+
+      // Reset message
+      message.textContent = "";
+      message.className = "";
+
+      // Conditions for messages
+      if (count < 0) {
+        message.textContent = "Low Count";
+        message.classList.add("low");
+      } else if (count > 10) {
+        message.textContent = "High Count";
+        message.classList.add("high");
+      }
+    }
+
+    function increment() {
+      count++;
+      updateDisplay();
+    }
+
+    function decrement() {
+      count--;
+      updateDisplay();
+    }
+
+    function resetCount() {
+      count = 0;
+      updateDisplay();
+    }
+
+    // Initial display
+    updateDisplay();
+  </script>
+</body>
+</html>
